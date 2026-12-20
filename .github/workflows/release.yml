@@ -31,19 +31,22 @@ jobs:
 
       # 自己装 command-line tools：runner 自带的 sdkmanager 版本偏旧，
       # 且 setup-android 的自动接受许可步骤在有新许可时仍会交互等待而失败。
+      # 注意：必须沿用 runner 自带的 SDK 根目录，否则 AGP 会因为
+      # ANDROID_HOME 与 ANDROID_SDK_ROOT 指向不同路径而直接失败。
       - name: Install Android command-line tools
         run: |
           set -e
-          export ANDROID_HOME="$RUNNER_TEMP/android-sdk"
-          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          SDK_ROOT="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           curl -fsSL -o "$RUNNER_TEMP/cmdline-tools.zip" \
             https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip
           rm -rf "$RUNNER_TEMP/cmdline-tools-extract"
           mkdir -p "$RUNNER_TEMP/cmdline-tools-extract"
           unzip -q "$RUNNER_TEMP/cmdline-tools.zip" -d "$RUNNER_TEMP/cmdline-tools-extract"
-          mv "$RUNNER_TEMP/cmdline-tools-extract/cmdline-tools" "$ANDROID_HOME/cmdline-tools/20.0"
-          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
-          echo "$ANDROID_HOME/cmdline-tools/20.0/bin" >> "$GITHUB_PATH"
+          rm -rf "$SDK_ROOT/cmdline-tools/20.0"
+          mv "$RUNNER_TEMP/cmdline-tools-extract/cmdline-tools" "$SDK_ROOT/cmdline-tools/20.0"
+          echo "$SDK_ROOT/cmdline-tools/20.0/bin" >> "$GITHUB_PATH"
 
       - name: Accept SDK licenses and install packages
         run: |
