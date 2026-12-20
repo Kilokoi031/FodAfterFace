@@ -22,7 +22,7 @@
 
 ## 下载安装
 
-从 [Releases](https://github.com/Kilokoi/FodAfterFace/releases) 页面下载最新的 `FodAfterFace-vX.Y.Z-hyperos4-release.apk`：
+从 [Releases](https://github.com/Kilokoi031/FodAfterFace/releases) 页面下载最新的 `FodAfterFace-vX.Y.Z-hyperos4-release.apk`：
 
 1. 安装 APK。
 2. 在 LSPosed 中启用本模块，作用域只勾选「系统界面 / SystemUI」（`com.android.systemui`）。
