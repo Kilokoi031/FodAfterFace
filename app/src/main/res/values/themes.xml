@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/white</item>
+        <!-- Tell the system our status-bar area is light, so it draws dark icons -->
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

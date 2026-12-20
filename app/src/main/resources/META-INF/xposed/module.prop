@@ -1,0 +1,5 @@
+# Modern Xposed module metadata (API 102).
+minApiVersion=102
+targetApiVersion=102
+# The module hooks exactly one system package and does nothing anywhere else.
+staticScope=true

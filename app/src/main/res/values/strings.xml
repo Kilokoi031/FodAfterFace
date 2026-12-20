@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HyperOS4指纹模块</string>
+    <string name="xposed_description">人脸解锁且停留锁屏时，移除屏下指纹图标。提取自 HyperMusicCover-Enhanced 的 fodface 功能。</string>
+    <string name="page_title">HyperOS4指纹模块</string>
+    <string name="settings_title">人脸解锁后移除指纹</string>
+    <string name="settings_desc">人脸解锁成功并停留在锁屏时，隐藏指纹图标，并恢复这部分的触摸操作</string>
+    <string name="settings_switch">启用</string>
+    <string name="settings_note">需要 HyperOS + 屏下指纹 + LSPosed(API 102)。若机型没有屏下指纹，本模块不会起作用。修改后如未生效，请重启系统界面作用域。</string>
+    <string name="restart_title">重启系统界面</string>
+    <string name="restart_desc">需要 root 权限</string>
+    <string name="hide_icon_title">隐藏桌面图标</string>
+    <string name="hide_icon_desc">隐藏后可从 LSPosed 管理器打开设置</string>
+    <string name="restart_button">重启系统界面</string>
+    <string name="restart_ok">已发送重启指令</string>
+    <string name="restart_fail">重启失败，请确认已授予 root 权限</string>
+    <string name="back">返回</string>
+    <string-array name="xposedscope">
+        <item>com.android.systemui</item>
+    </string-array>
+</resources>

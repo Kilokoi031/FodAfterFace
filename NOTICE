@@ -1,0 +1,49 @@
+FodAfterFace
+================
+
+This module is a standalone extraction of the "fingerprint after face unlock" (fodface)
+feature from HyperMusicCover-Enhanced.
+
+Source project
+--------------
+HyperMusicCover-Enhanced
+  Copyright (C) 2026 Lewewe
+  https://github.com/Lewewe/HyperMusicCover-Enhanced
+  Licensed under GNU Affero General Public License v3.0 (AGPL-3.0-only).
+
+HyperMusicCover-Enhanced is itself based on:
+  HyperMusicCover
+  Copyright (C) 2026 zyl6932
+  https://github.com/zyl6932/HyperMusicCover
+  Licensed under AGPL-3.0-only.
+
+The fingerprint-icon mechanism was informed by:
+  HyperTweak (TakeKazeX/HyperTweak, HideFingerprintIcon), GPL-3.0
+  https://github.com/TakeKazeX/HyperTweak
+
+Files carried over (adapted, with original copyright headers retained)
+---------------------------------------------------------------------
+  app/src/main/java/com/kilokoi/fodafterface/Main.java
+    - The fodface hook chain: MiuiGxzwManager.updateGxzwState /
+      dismissGxzwIconView, faceStayed(), refreshFod(), holdFaceOverDoze().
+  app/src/main/java/com/kilokoi/fodafterface/Xp.java
+    - Reflection/hook helpers (subset of the original Xp.java).
+
+Licensing
+---------
+This module as a whole is distributed under AGPL-3.0-only. The full license text is in
+the LICENSE file. In accordance with AGPL section 13, if you modify this module and make
+it available to users over a network, you must offer those users the corresponding source.
+
+The modern Xposed API (io.github.libxposed:api) is used as a compile-only dependency and
+is not bundled into the APK; its license travels with the framework at runtime.
+
+Third-party dependencies bundled into the APK
+---------------------------------------------
+  miuix (top.yukonga.miuix.kmp, compose-miuix-ui/miuix)
+    Copyright (C) compose-miuix-ui contributors
+    https://github.com/compose-miuix-ui/miuix
+    Licensed under the Apache License, Version 2.0 (Apache-2.0).
+    Used for the settings UI (MiuixTheme, Card, Switch, Button, Text, SmallTitle).
+  Jetpack Compose / androidx (The Android Open Source Project), Apache-2.0.
+
