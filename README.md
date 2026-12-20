@@ -1,5 +1,8 @@
 # FodAfterFace（人脸解锁后移除指纹）
 
+[![Release](https://img.shields.io/github/v/release/Kilokoi031/FodAfterFace?label=Release)](https://github.com/Kilokoi031/FodAfterFace/releases/latest)
+[![Build](https://github.com/Kilokoi031/FodAfterFace/actions/workflows/release.yml/badge.svg)](https://github.com/Kilokoi031/FodAfterFace/actions/workflows/release.yml)
+
 一个独立的 LSPosed 模块：**当人脸解锁成功并停留在锁屏界面时，自动移除屏下指纹图标与动画**。
 
 它是从 [HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)（作者 Lewewe，AGPL-3.0）中把 `fodface` 这个功能单独抽取出来做成的独立模块，去掉了音乐锁屏等所有其他功能，只保留这一个开关。
@@ -51,6 +54,12 @@
 ```
 
 产物在 `app/build/outputs/apk/release/`。`io.github.libxposed:api` 是 `compileOnly`，由框架在运行时提供，不会打进 APK。
+
+### 自动发布（GitHub Actions）
+
+仓库内置 `.github/workflows/release.yml`：推送 `v*` 标签即可由 CI 自动构建 APK 并创建 GitHub Release（附件名 `FodAfterFace-vX.Y.Z-hyperos4-release.apk`，说明取 `RELEASE_NOTES.md`）。
+
+签名密钥**不入库**，以仓库级 Secret `RELEASE_KEYSTORE_BASE64`（密钥文件的 base64）提供；CI 会把它还原成 `app/fodafterface.jks`，`build.gradle.kts` 检测到该文件即自动使用 release 签名，因此 Release 产物的签名与本地构建完全一致，可直接覆盖升级。Secret 缺失时回退 debug 签名。
 
 ## 来源与许可证
 
