@@ -29,13 +29,27 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK components
+      # 自己装 command-line tools：runner 自带的 sdkmanager 版本偏旧，
+      # 且 setup-android 的自动接受许可步骤在有新许可时仍会交互等待而失败。
+      - name: Install Android command-line tools
         run: |
-          sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
-          yes | sdkmanager --licenses > /dev/null || true
+          set -e
+          export ANDROID_HOME="$RUNNER_TEMP/android-sdk"
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          curl -fsSL -o "$RUNNER_TEMP/cmdline-tools.zip" \
+            https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip
+          rm -rf "$RUNNER_TEMP/cmdline-tools-extract"
+          mkdir -p "$RUNNER_TEMP/cmdline-tools-extract"
+          unzip -q "$RUNNER_TEMP/cmdline-tools.zip" -d "$RUNNER_TEMP/cmdline-tools-extract"
+          mv "$RUNNER_TEMP/cmdline-tools-extract/cmdline-tools" "$ANDROID_HOME/cmdline-tools/20.0"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/cmdline-tools/20.0/bin" >> "$GITHUB_PATH"
+
+      - name: Accept SDK licenses and install packages
+        run: |
+          set -e
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-37.2" "build-tools;37.0.0" "platform-tools"
 
       - name: Restore release signing key
         env:
@@ -50,6 +64,7 @@ jobs:
 
       - name: Build release APK
         run: |
+          set -e
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
 
